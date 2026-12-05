@@ -1,0 +1,98 @@
+{
+  "whatsapp": "+20 115 417 8640",
+  "instapay": "",
+  "currency": { "en": "EGP", "ar": "ج.م" },
+  "products": [
+    {
+      "id": "dolce-gabbana-loafers",
+      "name": { "en": "Dolce & Gabbana loafers", "ar": "لوفر دولتشه آند جابانا" },
+      "category": { "en": "Shoes", "ar": "أحذية" },
+      "size": "44",
+      "price": 9500,
+      "madeInItaly": true,
+      "images": ["images/dolce-gabbana-loafers-1.jpg", "images/dolce-gabbana-loafers-2.jpg", "images/dolce-gabbana-loafers-3.jpg"]
+    },
+    {
+      "id": "gucci-shoes",
+      "name": { "en": "Gucci shoes", "ar": "حذاء جوتشي" },
+      "category": { "en": "Shoes", "ar": "أحذية" },
+      "size": "45",
+      "price": 30000,
+      "madeInItaly": true,
+      "images": ["images/gucci-shoes-1.jpg", "images/gucci-shoes-2.jpg", "images/gucci-shoes-3.jpg"]
+    },
+    {
+      "id": "diesel-jacket-gold",
+      "name": { "en": "Diesel jacket, gold", "ar": "جاكيت ديزل ذهبي" },
+      "category": { "en": "Jackets", "ar": "جاكيتات" },
+      "size": "L",
+      "price": 9000,
+      "madeInItaly": false,
+      "images": ["images/diesel-jacket-gold-1.jpg", "images/diesel-jacket-gold-2.jpg"]
+    },
+    {
+      "id": "diesel-jacket-navy",
+      "name": { "en": "Diesel jacket, navy", "ar": "جاكيت ديزل كحلي" },
+      "category": { "en": "Jackets", "ar": "جاكيتات" },
+      "size": "L",
+      "price": 8000,
+      "madeInItaly": false,
+      "note": { "en": "Ostrich-feather filling", "ar": "الحشو ريش نعام" },
+      "images": ["images/diesel-jacket-navy-1.jpg", "images/diesel-jacket-navy-2.jpg"]
+    },
+    {
+      "id": "fendi-tshirt",
+      "name": { "en": "Fendi t-shirt", "ar": "تيشيرت فندي" },
+      "category": { "en": "T-shirts", "ar": "تيشيرتات" },
+      "size": "L",
+      "price": 9500,
+      "madeInItaly": true,
+      "images": ["images/fendi-tshirt-1.jpg", "images/fendi-tshirt-2.jpg", "images/fendi-tshirt-3.jpg", "images/fendi-tshirt-4.jpg"]
+    },
+    {
+      "id": "versace-half-boot",
+      "name": { "en": "Versace half boots, real leather", "ar": "بوت فيرساتشي قصير جلد طبيعي" },
+      "category": { "en": "Shoes", "ar": "أحذية" },
+      "size": "44",
+      "price": 15000,
+      "madeInItaly": true,
+      "images": ["images/versace-half-boot-1.jpg", "images/versace-half-boot-2.jpg", "images/versace-half-boot-3.jpg", "images/versace-half-boot-4.jpg"]
+    },
+    {
+      "id": "dior-tshirt",
+      "name": { "en": "Dior t-shirt", "ar": "تيشيرت ديور" },
+      "category": { "en": "T-shirts", "ar": "تيشيرتات" },
+      "size": "L",
+      "price": 15000,
+      "madeInItaly": true,
+      "images": ["images/dior-tshirt-1.jpg", "images/dior-tshirt-2.jpg", "images/dior-tshirt-3.jpg"]
+    },
+    {
+      "id": "versace-blazer",
+      "name": { "en": "Versace collection blazer", "ar": "بليزر فيرساتشي كولكشن" },
+      "category": { "en": "Jackets", "ar": "جاكيتات" },
+      "size": "50",
+      "price": 36500,
+      "madeInItaly": true,
+      "images": ["images/versace-blazer-1.jpg", "images/versace-blazer-2.jpg", "images/versace-blazer-3.jpg", "images/versace-blazer-4.jpg"]
+    },
+    {
+      "id": "emporio-armani-loafers",
+      "name": { "en": "Emporio Armani loafers", "ar": "لوفر إمبوريو أرماني" },
+      "category": { "en": "Shoes", "ar": "أحذية" },
+      "size": "44",
+      "price": 9500,
+      "madeInItaly": false,
+      "images": ["images/emporio-armani-loafers-1.jpg", "images/emporio-armani-loafers-2.jpg", "images/emporio-armani-loafers-3.jpg", "images/emporio-armani-loafers-4.jpg", "images/emporio-armani-loafers-5.jpg"]
+    },
+    {
+      "id": "balenciaga-track",
+      "name": { "en": "Balenciaga Track", "ar": "حذاء بالينسياجا تراك" },
+      "category": { "en": "Shoes", "ar": "أحذية" },
+      "size": "43",
+      "price": 7500,
+      "madeInItaly": false,
+      "images": ["images/balenciaga-track-1.jpg", "images/balenciaga-track-2.jpg", "images/balenciaga-track-3.jpg", "images/balenciaga-track-4.jpg", "images/balenciaga-track-5.jpg", "images/balenciaga-track-6.jpg"]
+    }
+  ]
+}

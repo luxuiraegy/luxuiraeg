@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUXURIA — Luxury Resale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400&display=swap">
+<style>
+:root{--bg:#f6f2ec;--fg:#1d1b19;--mute:#8a847b;--line:#ddd5c9;--card:#ebe5db;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--fg:#efe9df;--mute:#9a9388;--line:#2b2825;--card:#1e1c19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141311;--fg:#efe9df;--mute:#9a9388;--line:#2b2825;--card:#1e1c19;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Jost',system-ui,sans-serif;font-weight:300;letter-spacing:.04em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;letter-spacing:.35em;font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10vh 6vw}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(38px,8vw,84px);line-height:1.05;margin:0 0 24px}
+.hero p{color:var(--mute);max-width:460px;line-height:1.8;margin:0 0 32px}
+.cta{border:1px solid var(--fg);padding:14px 34px}
+.filters{display:flex;gap:28px;justify-content:center;padding:28px 5vw;flex-wrap:wrap}
+.filters button{color:var(--mute);padding-bottom:4px;border-bottom:1px solid transparent}
+.filters button.on{color:var(--fg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:34px 22px;padding:10px 5vw 80px}
+.img{position:relative;aspect-ratio:3/4;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--mute);font-family:'Cormorant Garamond',Georgia,serif;font-size:42px;letter-spacing:.2em;overflow:hidden}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meta{padding-top:14px;display:flex;flex-direction:column;gap:5px}
+.brand{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.name{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:400}
+.price{font-size:14px}
+.tag{font-size:11px;color:var(--mute)}
+.add{margin-top:8px;border:1px solid var(--line);padding:10px;width:100%}
+.add:hover{border-color:var(--fg)}
+.add[disabled]{opacity:.45;cursor:default}
+footer{border-top:1px solid var(--line);padding:40px 5vw;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.2em;line-height:2}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.3s;z-index:20}
+#veil.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:21;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+#drawer.on{transform:none}
+#items{flex:1;overflow:auto;margin:20px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row small{display:block;color:var(--mute);margin-top:3px}
+.row button{color:var(--mute);font-size:11px}
+.total{display:flex;justify-content:space-between;padding:14px 0;font-size:15px}
+.send{background:var(--fg);color:var(--bg);padding:16px;width:100%}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LUXURIA</div>
+  <button id="openBag">Order list (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <h1>Quiet luxury,<br>second life.</h1>
+  <p>Hand-picked designer pieces, many made in Italy. Each one is one of a kind, in a single size.</p>
+  <button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Discover the pieces</button>
+</section>
+
+<nav class="filters" id="shop"></nav>
+<main class="grid" id="grid"></main>
+
+<footer>LUXURIA · LUXURIAEG<br>Orders are confirmed on WhatsApp</footer>
+
+<div id="veil"></div>
+<aside id="drawer" aria-label="Order list">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="logo" style="font-size:18px">Your order</div>
+    <button id="closeBag">Close</button>
+  </div>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total">0 EGP</span></div>
+  <button class="send" id="send">Send order on WhatsApp</button>
+</aside>
+
+<script>
+/* ===== EDIT YOUR PRODUCTS HERE (same fields as your products.js) ===== */
+var WHATSAPP = "201154178640";
+var FILES={"dolce-gabbana-loafers":"dg-loafers.jpg","gucci-shoes":"gucci-brogues.jpg","diesel-jacket-gold":"diesel-puffer.jpg","diesel-jacket-navy":"diesel-navy-puffer.jpg","fendi-tshirt":"fendi-polo.jpg","versace-half-boot":"versace-boot.jpg","dior-tshirt":"dior-tee.jpg","versace-blazer":"versace-blazer.jpg","emporio-armani-loafers":"armani-loafers.jpg","balenciaga-track":"balenciaga-tyrex.jpg"};
+function imgs(id){return ["images/"+FILES[id]];}
+var PRODUCTS = [
+  {id:"dolce-gabbana-loafers", name:"Dolce & Gabbana Loafers", brand:"Dolce & Gabbana", category:"shoes", size:"44", price:9500, madeInItaly:true, images:imgs("dolce-gabbana-loafers",3)},
+  {id:"gucci-shoes", name:"Gucci Shoes", brand:"Gucci", category:"shoes", size:"45", price:30000, madeInItaly:true, images:imgs("gucci-shoes",3)},
+  {id:"diesel-jacket-gold", name:"Diesel Jacket (Gold)", brand:"Diesel", category:"jackets", size:"L", price:9000, madeInItaly:false, images:imgs("diesel-jacket-gold",2)},
+  {id:"diesel-jacket-navy", name:"Diesel Jacket (Navy)", brand:"Diesel", category:"jackets", size:"L", price:8000, madeInItaly:false, images:imgs("diesel-jacket-navy",2), note_ar:"الحشو ريش نعام"},
+  {id:"fendi-tshirt", name:"Fendi T-shirt", brand:"Fendi", category:"tshirts", size:"L", price:9500, madeInItaly:true, images:imgs("fendi-tshirt",4)},
+  {id:"versace-half-boot", name:"Versace Half Boot (Real Leather)", brand:"Versace", category:"shoes", size:"44", price:15000, madeInItaly:true, images:imgs("versace-half-boot",4)},
+  {id:"dior-tshirt", name:"Dior T-shirt", brand:"Dior", category:"tshirts", size:"L", price:15000, madeInItaly:true, images:imgs("dior-tshirt",3)},
+  {id:"versace-blazer", name:"Versace Collection Blazer", brand:"Versace", category:"jackets", size:"50", price:36500, madeInItaly:true, images:imgs("versace-blazer",4)},
+  {id:"emporio-armani-loafers", name:"Emporio Armani Loafers", brand:"Emporio Armani", category:"shoes", size:"44", price:9500, madeInItaly:false, images:imgs("emporio-armani-loafers",5)},
+  {id:"balenciaga-track", name:"Balenciaga Track", brand:"Balenciaga", category:"shoes", size:"43", price:7500, madeInItaly:false, images:imgs("balenciaga-track",6)}
+];
+/* ===================================================================== */
+var LABELS = {all:"All", shoes:"Shoes", jackets:"Jackets", tshirts:"T-shirts"};
+var bag = [], filter = "all";
+function fmt(n){ return n.toLocaleString("en-US") + " EGP"; }
+
+function renderFilters(){
+  var cats = ["all"]; PRODUCTS.forEach(function(p){ if(cats.indexOf(p.category)<0) cats.push(p.category); });
+  var el = document.getElementById("filters") || document.querySelector(".filters");
+  el.innerHTML = cats.map(function(c){
+    return '<button class="'+(c===filter?'on':'')+'" data-c="'+c+'">'+(LABELS[c]||c)+'</button>';
+  }).join("");
+  el.querySelectorAll("button").forEach(function(b){
+    b.onclick = function(){ filter = b.dataset.c; renderFilters(); renderGrid(); };
+  });
+}
+function renderGrid(){
+  var g = document.getElementById("grid");
+  g.innerHTML = PRODUCTS.filter(function(p){ return filter==="all" || p.category===filter; }).map(function(p){
+    var inBag = bag.indexOf(p.id) >= 0;
+    var img = 'L' + (p.images && p.images[0] ? '<img src="'+p.images[0]+'" alt="'+p.name+'" loading="lazy" onerror="this.remove()">' : '');
+    return '<article><div class="img">'+img+'</div><div class="meta">'+
+      '<span class="brand">'+p.brand+'</span><span class="name">'+p.name+'</span>'+
+      '<span class="price">'+fmt(p.price)+'</span>'+
+      '<span class="tag">Size '+p.size+' · One of one'+(p.madeInItaly?' · Made in Italy':'')+'</span>'+(p.note_ar?'<span class="tag" dir="rtl">'+p.note_ar+'</span>':'')+
+      '<button class="add" data-id="'+p.id+'"'+(inBag?' disabled':'')+'>'+(inBag?'In your order':'Add to order')+'</button>'+
+      '</div></article>';
+  }).join("");
+  g.querySelectorAll(".add").forEach(function(b){
+    b.onclick = function(){ if(bag.indexOf(b.dataset.id)<0){ bag.push(b.dataset.id); renderAll(); openBag(true); } };
+  });
+}
+function renderBag(){
+  var items = bag.map(function(id){ return PRODUCTS.filter(function(p){return p.id===id;})[0]; });
+  var box = document.getElementById("items");
+  box.innerHTML = items.length ? items.map(function(p){
+    return '<div class="row"><div>'+p.name+'<small>'+p.brand+' · Size '+p.size+'</small></div><div style="text-align:right">'+fmt(p.price)+'<br><button data-id="'+p.id+'">Remove</button></div></div>';
+  }).join("") : '<div class="empty">Your order list is empty.</div>';
+  box.querySelectorAll("button").forEach(function(b){
+    b.onclick = function(){ bag = bag.filter(function(x){return x!==b.dataset.id;}); renderAll(); };
+  });
+  document.getElementById("total").textContent = fmt(items.reduce(function(s,p){return s+p.price;},0));
+  document.getElementById("count").textContent = items.length;
+  document.getElementById("send").disabled = !items.length;
+}
+function renderAll(){ renderGrid(); renderBag(); }
+function openBag(on){
+  document.getElementById("drawer").classList.toggle("on", on);
+  document.getElementById("veil").classList.toggle("on", on);
+}
+document.getElementById("openBag").onclick = function(){ openBag(true); };
+document.getElementById("closeBag").onclick = function(){ openBag(false); };
+document.getElementById("veil").onclick = function(){ openBag(false); };
+document.getElementById("send").onclick = function(){
+  if(!bag.length) return;
+  var lines = bag.map(function(id,i){
+    var p = PRODUCTS.filter(function(x){return x.id===id;})[0];
+    return (i+1)+". "+p.brand+" – "+p.name+" (Size "+p.size+") – "+fmt(p.price);
+  });
+  var total = bag.reduce(function(s,id){ return s + PRODUCTS.filter(function(x){return x.id===id;})[0].price; }, 0);
+  var msg = "Hello LUXURIA, I would like to order:\n" + lines.join("\n") + "\nTotal: " + fmt(total);
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg), "_blank");
+};
+renderFilters(); renderAll();
+</script>
+</body>
+</html>
